@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fresh Locker — 퇴근길, 로비에서 만나는 갓 수확한 신선함</title>
+  <meta name="description" content="스마트팜 농산물을 오피스 로비의 Fresh Locker에서 신선하게 수령하는 퇴근길 픽업 서비스">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Top scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Global Navigation Bar -->
+  <nav class="gnb" id="gnb" data-visible="true">
+    <div class="gnb-inner">
+      <a href="#section-1" class="gnb-brand">● Fresh Locker</a>
+
+      <ul class="gnb-menu">
+        <li><a href="#section-3">서비스 소개</a></li>
+        <li><a href="#section-4">이용 방법</a></li>
+        <li><a href="#section-7">신선도 검증</a></li>
+        <li><a href="#section-8">물류 리포트</a></li>
+        <li><a href="#section-11">문의하기</a></li>
+      </ul>
+
+      <div class="gnb-actions">
+        <a href="#" class="gnb-link">로그인</a>
+        <a href="#section-11" class="gnb-btn-login">사전 신청</a>
+      </div>
+
+      <button class="gnb-hamburger" id="hamburger" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu overlay -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <ul>
+      <li><a href="#section-3">서비스 소개</a></li>
+      <li><a href="#section-4">이용 방법</a></li>
+      <li><a href="#section-5">3D 체험</a></li>
+      <li><a href="#section-7">신선도 검증</a></li>
+      <li><a href="#section-8">물류 리포트</a></li>
+      <li><a href="#section-11">사전 신청</a></li>
+      <li><a href="#">로그인</a></li>
+    </ul>
+  </div>
+
+  <!-- Section indicator dots (right side) -->
+  <nav class="section-dots" id="sectionDots" aria-label="섹션 인디케이터">
+    <a href="#section-1" class="dot active" data-section="1"></a>
+    <a href="#section-2" class="dot" data-section="2"></a>
+    <a href="#section-3" class="dot" data-section="3"></a>
+    <a href="#section-4" class="dot" data-section="4"></a>
+    <a href="#section-5" class="dot" data-section="5"></a>
+    <a href="#section-6" class="dot" data-section="6"></a>
+    <a href="#section-7" class="dot" data-section="7"></a>
+    <a href="#section-8" class="dot" data-section="8"></a>
+    <a href="#section-9" class="dot" data-section="9"></a>
+    <a href="#section-10" class="dot" data-section="10"></a>
+    <a href="#section-11" class="dot" data-section="11"></a>
+  </nav>
+
+  <!-- Snap scroll wrapper -->
+  <main class="snap-wrapper">
+
+    <!-- ===== Section 1 : Hero ===== -->
+    <section class="section section-1" id="section-1">
+      <div class="section-inner section-1-text">
+        <p class="eyebrow reveal-words">Fresh Locker Service</p>
+        <h1 class="heading-xl reveal-words" data-delay="100">퇴근길, 로비에서<br>만나는 갓 수확한 신선함</h1>
+        <p class="subheading reveal-words" data-delay="300">
+          스마트팜 데이터로 수확 시점을 맞추고,<br>
+          오피스 로비의 Fresh Locker에서 바로 픽업하세요.
+        </p>
+      </div>
+
+      <div class="section-inner section-1-cta-wrap">
+        <a href="#section-11" class="btn-cta magnetic fade-in" data-delay="600">
+          <span class="btn-cta-label">첫 주문 0원 혜택 받기</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#section-9" class="btn-ghost magnetic fade-in" data-delay="700">
+          <span>내 주변 락커 보기</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== Section 2 : Core Value Strip ===== -->
+    <section class="section section-2" id="section-2">
+      <div class="section-inner">
+        <p class="eyebrow reveal-words">Why it matters</p>
+        <h2 class="heading-lg reveal-words" data-delay="100">신선식품 구매,<br>이렇게도 만들 수 있습니다.</h2>
+
+        <ul class="core-values fade-in stagger-children" data-delay="300">
+          <li class="value-card">
+            <span class="value-num">01</span>
+            <h3>수확 직결 유통</h3>
+            <p>스마트팜에서 수확된 그대로,<br>중간 단계 없이 락커까지.</p>
+          </li>
+          <li class="value-card">
+            <span class="value-num">02</span>
+            <h3>데이터로 보는 신선도</h3>
+            <p>아삭함과 맛의 농도를<br>수치로 미리 확인합니다.</p>
+          </li>
+          <li class="value-card">
+            <span class="value-num">03</span>
+            <h3>맞춤 손질 옵션</h3>
+            <p>샐러드, 볶음, 국용까지.<br>요리 목적에 맞춰 손질해 드려요.</p>
+          </li>
+          <li class="value-card">
+            <span class="value-num">04</span>
+            <h3>퇴근길 10초 픽업</h3>
+            <p>동선 위 Fresh Locker에서<br>QR 한 번으로 수령 끝.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Section 3 : Farm to Table (horizontal flow) ===== -->
+    <section class="section section-3" id="section-3">
+      <div class="section-inner">
+        <p class="eyebrow reveal-words">Farm to Table</p>
+        <h2 class="heading-xl reveal-words" data-delay="100">복잡한 유통 대신,<br>확인 가능한 직결 흐름.</h2>
+        <p class="subheading reveal-words" data-delay="300">
+          수확된 채소가 가장 짧은 경로로 도착합니다.<br>
+          신선함이 머무는 시간보다 이동하는 시간이 더 짧아지도록.
+        </p>
+
+        <div class="flow fade-in" data-delay="500" id="flowDiagram">
+          <div class="flow-track">
+            <div class="flow-line"><span class="flow-pulse"></span></div>
+
+            <div class="flow-step" data-step="1">
+              <div class="flow-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="10" width="36" height="32" rx="3"/>
+                  <path d="M6 18h36M6 26h36M6 34h36"/>
+                  <path d="M14 6v6M24 6v6M34 6v6"/>
+                </svg>
+              </div>
+              <p class="flow-label">Smart Farm</p>
+              <p class="flow-sub">수직재배 · 데이터 수확</p>
+            </div>
+
+            <div class="flow-step" data-step="2">
+              <div class="flow-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 16l16-8 16 8v16l-16 8-16-8V16z"/>
+                  <path d="M8 16l16 8 16-8M24 24v16"/>
+                </svg>
+              </div>
+              <p class="flow-label">Packing Hub</p>
+              <p class="flow-sub">맞춤 손질 · 콜드 패키징</p>
+            </div>
+
+            <div class="flow-step" data-step="3">
+              <div class="flow-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="8" y="6" width="32" height="36" rx="3"/>
+                  <rect x="14" y="12" width="20" height="9" rx="1"/>
+                  <rect x="14" y="25" width="20" height="9" rx="1"/>
+                  <circle cx="32" cy="16.5" r="0.8" fill="currentColor"/>
+                  <circle cx="32" cy="29.5" r="0.8" fill="currentColor"/>
+                </svg>
+              </div>
+              <p class="flow-label">Fresh Locker</p>
+              <p class="flow-sub">오피스 로비 · 퇴근길 픽업</p>
+            </div>
+          </div>
+
+          <div class="flow-stat">
+            <span class="flow-stat-num">평균 <strong>9시간</strong></span>
+            <span class="flow-stat-label">수확부터 락커 입고까지</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Section 4 : How it Works (Carousel) ===== -->
+    <section class="section section-4" id="section-4">
+      <div class="section-inner">
+        <p class="eyebrow reveal-words">How it Works</p>
+        <h2 class="heading-xl reveal-words" data-delay="100">고르고, 확인하고,<br>퇴근길에 받는 4단계.</h2>
+
+        <div class="carousel fade-in zoom-in" data-delay="400">
+          <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="이전 단계">&lt;</button>
+
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="carouselTrack">
+              <article class="step-card" style="--bg-image: url('images/Section3_1.jpeg')">
+                <div class="step-content">
+                  <span class="step-num">Step 01</span>
+                  <h3 class="step-title">탐색</h3>
+                  <p class="step-desc">오늘 수확된 상품과 상태 데이터를 확인하고 마음에 드는 채소를 골라보세요.</p>
+                </div>
+              </article>
+              <article class="step-card" style="--bg-image: url('images/Section3_2.jpeg')">
+                <div class="step-content">
+                  <span class="step-num">Step 02</span>
+                  <h3 class="step-title">3D 확인</h3>
+                  <p class="step-desc">디지털 트윈으로 채소를 360° 돌려보며 신선도 지표를 함께 확인합니다.</p>
+                </div>
+              </article>
+              <article class="step-card" style="--bg-image: url('images/Section3_3.jpeg')">
+                <div class="step-content">
+                  <span class="step-num">Step 03</span>
+                  <h3 class="step-title">맞춤 손질</h3>
+                  <p class="step-desc">샐러드용, 볶음용, 국·찌개용 등 요리 목적에 맞춰 다듬은 상태로 받아보세요.</p>
+                </div>
+              </article>
+              <article class="step-card" style="--bg-image: url('images/Section3_4.jpeg')">
+                <div class="step-content">
+                  <span class="step-num">Step 04</span>
+                  <h3 class="step-title">퇴근길 픽업</h3>
+                  <p class="step-desc">퇴근 동선 위 Fresh Locker에서 신선하게, 10초 만에 수령합니다.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <button class="carousel-btn carousel-next" id="carouselNext" aria-label="다음 단계">&gt;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Section 5 : 3D Experience (three.js) ===== -->
+    <section class="section section-5" id="section-5">
+      <div class="section-inner">
+        <p class="eyebrow reveal-words">Step 02 · 3D Experience</p>
+        <h2 class="heading-xl reveal-words" data-delay="100">사진이 아니라,<br>직접 돌려서 확인하세요.</h2>
+        <p class="subheading reveal-words" data-delay="300">
+          드래그해서 채소의 형태와 상태를 360° 살펴볼 수 있어요.
+        </p>
+
+        <div class="viewer-wrap fade-in zoom-in" data-delay="500">
+          <div class="viewer-stage">
+            <div class="viewer-canvas" id="viewerCanvas" aria-label="3D 채소 뷰어">
+              <div class="viewer-skeleton" id="viewerSkeleton">
+                <div class="skeleton-orb"></div>
+                <p>3D 모델 불러오는 중…</p>
+              </div>
+            </div>
+            <p class="viewer-hint">
+              <span class="viewer-hint-icon" aria-hidden="true">↻</span>
+              드래그해서 360° 확인하세요
+            </p>
+          </div>
+
+          <aside class="viewer-card">
+            <div class="viewer-card-head">
+              <p class="viewer-card-eyebrow">오늘의 상품</p>
+              <h3 class="viewer-card-title">유기농 버터헤드 레터스</h3>
+              <p class="viewer-card-farm">스마트팜 #07 · 평택</p>
+            </div>
+
+            <ul class="viewer-stats">
+              <li>
+                <span class="vs-label">수확 시각</span>
+                <span class="vs-value">오늘 06:42</span>
+              </li>
+              <li>
+                <span class="vs-label">아삭함 복원력</span>
+                <span class="vs-value vs-accent">96<small>%</small></span>
+              </li>
+              <li>
+                <span class="vs-label">맛의 농도</span>
+                <span class="vs-value vs-accent">1.4<small>×</small></span>
+              </li>
+              <li>
+                <span class="vs-label">추천 손질</span>
+                <span class="vs-value">샐러드 · 랩</span>
+              </li>
+            </ul>
+
+            <a href="#section-11" class="btn-mini magnetic">
+              <span>이 상품으로 시작하기</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Section 6 : Why Fresh Locker (compare) ===== -->
+    <section class="section section-6" id="section-6">
+      <div class="section-inner">
+        <p class="eyebrow reveal-words">Why Fresh Locker</p>
+        <h2 class="heading-xl reveal-words" data-delay="100">기존 장보기는<br>왜 늘 아쉬웠을까요.</h2>
+
+        <div class="compare-grid fade-in stagger-children" data-delay="400">
+          <div class="compare-col compare-before">
+            <span class="compare-tag">기존 방식</span>
+            <ul>
+              <li>퇴근 후 마트에 들렀더니 좋은 채소는 이미 빠진 상태</li>
+              <li>새벽배송 사진과 받아본 실물이 달라서 불안</li>
+              <li>집에 와서 다시 씻고 다듬는 시간이 부담</li>
+              <li>유통 단계가 길어 신선도가 흐려짐</li>
+            </ul>
+          </div>
+
+          <div class="compare-col compare-after">
+            <span class="compare-tag tag-accent">Fresh Locker</span>
+            <ul>
+              <li>수확 데이터를 보고 <strong>고르기 전에 확인</strong>합니다</li>
+              <li>3D 뷰어로 <strong>형태와 상태를 직접 검증</strong>해요</li>
+              <li>요리 목적별 <strong>맞춤 손질</strong>로 집에서는 바로 요리</li>
+              <li>오피스 로비까지 <strong>가장 짧은 경로</strong>로 도착</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Section 7 : Verified Freshness ===== -->
+    <section class="section section-7" id="section-7">
+      <div class="section-inner">
+        <p class="eyebrow reveal-words">Verified Freshness</p>
+        <h2 class="heading-xl reveal-words" data-delay="100">두 눈으로 직접<br>확인하는 신선함.</h2>
+        <p class="subheading reveal-words" data-delay="300">기술 용어 대신, 체감 가능한 수치로.</p>
+
+        <div class="metric-grid fade-in stagger-children" data-delay="500">
+          <article class="metric-card">
+            <div class="metric-head">
+              <p class="metric-eyebrow">Turgor Pressure Index</p>
+              <h3 class="metric-title">아삭함 복원력</h3>
+            </div>
+            <div class="metric-value">
+              <span class="mv-num" data-count="96">0</span><span class="mv-unit">%</span>
+            </div>
+            <p class="metric-desc">수확 24시간 후에도 조직 수분 압력이 96% 유지됩니다.</p>
+            <svg class="metric-graph" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="gradA" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path class="metric-line-fill" d="M0,30 C60,28 110,32 160,40 C210,48 260,55 320,52 L320,120 L0,120 Z" fill="url(#gradA)"/>
+              <path class="metric-line metric-line-ours" d="M0,30 C60,28 110,32 160,40 C210,48 260,55 320,52" />
+              <path class="metric-line metric-line-others" d="M0,40 C60,55 110,72 160,85 C210,93 260,100 320,108" stroke-dasharray="4 4"/>
+              <circle class="metric-dot" cx="320" cy="52" r="5"/>
+            </svg>
+            <div class="metric-legend">
+              <span><i class="lg-line"></i>Fresh Locker</span>
+              <span><i class="lg-line lg-dash"></i>일반 채소 평균</span>
+            </div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-head">
+              <p class="metric-eyebrow">Flavor Density</p>
+              <h3 class="metric-title">맛의 농도</h3>
+            </div>
+            <div class="metric-value">
+              <span class="mv-num" data-count="14" data-decimal="1">0</span><span class="mv-unit">×</span>
+            </div>
+            <p class="metric-desc">동일 품종 평균 대비 영양 밀도 140%, 더 진한 풍미.</p>
+            <svg class="metric-graph" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="gradB" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path class="metric-line-fill" d="M0,80 C60,72 110,55 160,42 C210,32 260,28 320,24 L320,120 L0,120 Z" fill="url(#gradB)"/>
+              <path class="metric-line metric-line-ours" d="M0,80 C60,72 110,55 160,42 C210,32 260,28 320,24"/>
+              <path class="metric-line metric-line-others" d="M0,90 C60,86 110,82 160,80 C210,78 260,76 320,74" stroke-dasharray="4 4"/>
+              <circle class="metric-dot" cx="320" cy="24" r="5"/>
+            </svg>
+            <div class="metric-legend">
+              <span><i class="lg-line"></i>Fresh Locker</span>
+              <span><i class="lg-line lg-dash"></i>일반 채소 평균</span>
+            </div>
+          </article>
+        </div>
+
+        <details class="metric-details fade-in" data-delay="700">
+          <summary>측정 방식 자세히 보기</summary>
+          <div class="comparison-wrap">
+            <div class="comparison-box" data-slider>
+              <img class="comp-before" src="images/Section4_1.png" alt="타 서비스 세포 팽창도">
+              <img class="comp-after"  src="images/Section4_2.png" alt="우리 서비스 세포 팽창도">
+              <div class="comp-divider"><button class="comp-handle" aria-label="비교 슬라이더"></button></div>
+            </div>
+            <div class="comparison-box" data-slider>
+              <img class="comp-before" src="images/Section4_3.png" alt="타 서비스 당도">
+              <img class="comp-after"  src="images/Section4_4.png" alt="우리 서비스 당도">
+              <div class="comp-divider"><button class="comp-handle" aria-label="비교 슬라이더"></button></div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== Section 8 : Live Logistics Tracker ===== -->
+    <section class="section section-8" id="section-8">
+      <div class="section-inner">
+        <p class="eyebrow reveal-words">Live Logistics Tracker</p>
+        <h2 class="heading-xl reveal-words" data-delay="100">덜 돌고, 더 빨리<br>도착한 채소.</h2>
+        <p class="subheading reveal-words" data-delay="300">짧아진 유통이 만든 오늘의 차이를 실시간으로 보여드려요.</p>
+
+        <div class="tracker-grid fade-in stagger-children" data-delay="500">
+          <article class="tracker-card">
+            <p class="tracker-label">오늘 절감된 이동 거리</p>
+            <p class="tracker-value"><span data-count="3782">0</span><span class="tracker-unit">km</span></p>
+            <p class="tracker-meta">▲ 어제 대비 +6.2%</p>
+          </article>
+          <article class="tracker-card tracker-highlight">
+            <p class="tracker-label">누적 탄소 절감량</p>
+            <p class="tracker-value"><span id="counterValue">249,041</span><span class="tracker-unit">kg CO₂eq</span></p>
+            <p class="tracker-meta">실시간 업데이트 중</p>
+          </article>
+          <article class="tracker-card">
+            <p class="tracker-label">절감된 평균 유통 단계</p>
+            <p class="tracker-value"><span data-count="4">0</span><span class="tracker-unit">단계</span></p>
+            <p class="tracker-meta">기존 6단계 → 2단계</p>
+          </article>
+          <article class="tracker-card">
+            <p class="tracker-label">오늘 락커 입고 수량</p>
+            <p class="tracker-value"><span data-count="1284">0</span><span class="tracker-unit">팩</span></p>
+            <p class="tracker-meta">서울 · 분당 12개 거점</p>
+          </article>
+        </div>
+
+        <div class="logistics-grid fade-in stagger-children" data-delay="700">
+          <div class="logistics-col logistics-col-left">
+            <div class="logistics-img" style="--bg-image: url('images/logistics-1.jpg')"></div>
+            <div class="logistics-img" style="--bg-image: url('images/logistics-2.jpg')"></div>
+          </div>
+          <div class="logistics-col logistics-col-right">
+            <div class="logistics-img" style="--bg-image: url('images/logistics-3.jpg')"></div>
+            <div class="logistics-img" style="--bg-image: url('images/logistics-4.jpg')"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Section 9 : Lifestyle / Pickup Scene ===== -->
+    <section class="section section-9" id="section-9">
+      <div class="section-inner">
+        <p class="eyebrow reveal-words">Pickup Scene</p>
+        <h2 class="heading-xl reveal-words" data-delay="100">퇴근 직후,<br>가장 짧은 동선에서.</h2>
+        <p class="subheading reveal-words" data-delay="300">장 보러 돌아가지 않아도, 손질 시간이 사라져도, 식탁은 더 풍성해져요.</p>
+      </div>
+
+      <div class="gallery fade-in stagger-children" id="gallery" data-delay="500">
+        <div class="gallery-item" style="--bg-image: url('images/gallery-1.jpg')"></div>
+        <div class="gallery-item" style="--bg-image: url('images/gallery-2.jpg')"></div>
+        <div class="gallery-item" style="--bg-image: url('images/gallery-3.jpg')"></div>
+        <div class="gallery-item" style="--bg-image: url('images/gallery-4.jpg')"></div>
+        <div class="gallery-item" style="--bg-image: url('images/gallery-5.jpg')"></div>
+        <div class="gallery-item" style="--bg-image: url('images/gallery-6.jpg')"></div>
+        <div class="gallery-item" style="--bg-image: url('images/gallery-7.jpg')"></div>
+      </div>
+    </section>
+
+    <!-- ===== Section 10 : Reviews ===== -->
+    <section class="section section-10" id="section-10">
+      <div class="section-inner">
+        <p class="eyebrow reveal-words">Real Voices</p>
+        <h2 class="heading-xl reveal-words" data-delay="100">사용자가 가장 자주<br>꺼내는 말들.</h2>
+
+        <div class="reviews-grid fade-in stagger-children" data-delay="400">
+          <figure class="review-card">
+            <blockquote>"퇴근하고 마트로 다시 돌아가지 않아도 돼서 평일 저녁이 30분 길어졌어요."</blockquote>
+            <figcaption>
+              <span class="review-name">김현주</span>
+              <span class="review-meta">36 · 광화문 오피스</span>
+            </figcaption>
+          </figure>
+          <figure class="review-card">
+            <blockquote>"사진만 보고 사는 채소보다 훨씬 안심됐어요. 3D로 미리 보니 진짜 다르더라고요."</blockquote>
+            <figcaption>
+              <span class="review-name">박상우</span>
+              <span class="review-meta">42 · 판교 오피스</span>
+            </figcaption>
+          </figure>
+          <figure class="review-card">
+            <blockquote>"손질된 채소를 받으니 집에 와서 바로 볶기만 하면 끝. 평일 요리 부담이 절반이에요."</blockquote>
+            <figcaption>
+              <span class="review-name">이지영</span>
+              <span class="review-meta">39 · 여의도 오피스</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Section 11 : Final CTA ===== -->
+    <section class="section section-11" id="section-11">
+      <div class="section-inner section-11-inner">
+        <p class="eyebrow reveal-words">Get Started</p>
+        <h2 class="heading-xl reveal-words" data-delay="100">이번 주 수확 상품을<br>먼저 받아보세요.</h2>
+        <p class="subheading reveal-words" data-delay="300">
+          첫 주문은 무료, 우리 빌딩에 락커 설치 문의도 함께 받고 있어요.
+        </p>
+
+        <div class="final-actions fade-in" data-delay="500">
+          <a href="#" class="btn-cta btn-cta-lg magnetic">
+            <span class="btn-cta-label">사전 신청하기</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="#" class="btn-ghost magnetic">
+            <span>설치 문의하기</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <ul class="final-points fade-in stagger-children" data-delay="700">
+          <li><strong>0원</strong><span>첫 주문 배송비</span></li>
+          <li><strong>9시간</strong><span>수확→락커 평균</span></li>
+          <li><strong>96%</strong><span>아삭함 복원력</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-info">
+            <p class="footer-company">(주)Fresh Locker</p>
+            <p>대표 김현우 · 사업자등록번호 412-87-00219</p>
+            <p>04049 서울특별시 마포구 와우산로 49, 315호</p>
+            <p>고객센터 1644-0000 (평일 09:00–18:00)</p>
+            <p>제휴 문의 partner@freshlocker.kr</p>
+            <div class="footer-links">
+              <a href="#">서비스 이용약관</a>
+              <span class="footer-divider">|</span>
+              <a href="#">개인정보 처리방침</a>
+              <span class="footer-divider">|</span>
+              <a href="#">사업자정보 확인</a>
+            </div>
+          </div>
+
+          <div class="footer-actions">
+            <a href="#" class="btn-install magnetic">앱 설치하기</a>
+
+            <div class="footer-social">
+              <a href="#" aria-label="네이버" class="social-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16.273 12.845 7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845Z"/>
+                </svg>
+              </a>
+              <a href="#" aria-label="인스타그램" class="social-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <small class="footer-copy">© 2026 Fresh Locker Inc. All rights reserved.</small>
+          <button class="btn-top" id="btnTop" aria-label="맨 위로 이동">↑</button>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+  <script type="module" src="three-viewer.js"></script>
+</body>
+</html>
